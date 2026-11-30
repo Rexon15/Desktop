@@ -2,18 +2,17 @@
 
 <html>
 <body>
-    <h2>Javascript Array Methods</h2>
-    <h2>join() and pop()</h2>
-    <p>The join() method joins Array elements into a string nd the pop() method removes the last element from an Array</p>
-    <p id="myjoin"></p>
-        <p id="myfirstpop"></p>
-            <p id="mysecondpop"></p>
-            <script>
-                var fruits = ["Banana","Orange","Apple","Mango"];
-                document.getElementById("myjoin").InnerHTML =fruits.join("*");
-               document.getElementById("myfirstpop").InnerHTML = fruits;
-               fruits.pop();
-                document.getElementById("mysecondpop").InnerHTML = fruits;
-                </script>
+<h2>Javascript Array Methods</h2>
+<h2>join() and pop()</h2>
+<p>The join() method joins Array elements into a string nd the pop() method removes the last element from an Array</p>
+<p id="myjoin"></p>
+<p id="myfirstpop"></p>
+<p id="mysecondpop"></p>
+<script> var fruits = ["Banana","Orange","Apple","Mango"];
+document.getElementById("myjoin").innerHTML =fruits.join("*");
+ document.getElementById("myfirstpop").innerHTML = fruits;
+fruits.pop();
+ document.getElementById("mysecondpop").innerHTML = fruits;
+</script>
 </body>
 </html>
