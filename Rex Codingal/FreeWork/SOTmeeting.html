@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="SOTC LearnSpace — a brighter place for live online learning.">
+  <title>LearnSpace — SOTC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2140;
+      --muted: #898da8;
+      --purple: #7047eb;
+      --purple-dark: #5431c4;
+      --purple-soft: #f0ebff;
+      --line: #eeeff5;
+      --surface: #fff;
+      --canvas: #f7f8fc;
+      --mint: #37c9a2;
+      --shadow: 0 12px 35px rgba(34, 30, 75, .055);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(112, 71, 235, .3);
+      outline-offset: 2px;
+    }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 4;
+      display: flex;
+      width: 252px;
+      flex-direction: column;
+      padding: 27px 19px 19px;
+      border-right: 1px solid #eeeff5;
+      background: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #8b68ff, #603ad7);
+      box-shadow: 0 5px 12px #7047eb38;
+      color: #fff;
+    }
+    .brand-name { font-size: 15px; font-weight: 780; letter-spacing: -.5px; }
+    .brand-name span { color: var(--purple); }
+    .brand-subtitle { margin-top: 1px; color: #a1a4b7; font-size: 10px; letter-spacing: .9px; }
+    .workspace {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 26px;
+      padding: 11px 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfbfd;
+    }
+    .workspace-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: #fff0e8; color: #e78350; font-size: 15px; }
+    .workspace-copy { min-width: 0; flex: 1; }
+    .workspace-copy strong { display: block; font-size: 11px; font-weight: 690; }
+    .workspace-copy span { display: block; color: var(--muted); font-size: 10px; }
+    .section-label { margin: 0 0 10px 11px; color: #aaadc0; font-size: 9px; font-weight: 750; letter-spacing: 1.15px; text-transform: uppercase; }
+    .nav-group { display: grid; gap: 4px; }
+    .nav-link {
+      display: flex;
+      width: 100%;
+      min-height: 42px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #777b98;
+      cursor: pointer;
+      text-align: left;
+      transition: background .18s, color .18s;
+    }
+    .nav-link:hover { background: #f8f6ff; color: var(--purple); }
+    .nav-link.active { background: #f1edff; color: var(--purple); font-weight: 680; }
+    .nav-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .nav-badge { margin-left: auto; padding: 2px 7px; border-radius: 20px; background: #ffede9; color: #e17a65; font-size: 10px; font-weight: 700; }
+    .sidebar-bottom { margin-top: auto; }
+    .help-card {
+      position: relative;
+      overflow: hidden;
+      margin: 0 0 17px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f3edff, #faf6ff);
+    }
+    .help-card::after { position: absolute; right: -17px; bottom: -34px; width: 91px; height: 91px; border: 14px solid #e8ddff; border-radius: 50%; content: ""; }
+    .help-card strong { display: block; font-size: 12px; }
+    .help-card p { max-width: 150px; margin: 6px 0 12px; color: #81839c; font-size: 10px; }
+    .help-card button { position: relative; z-index: 1; padding: 0; border: 0; background: none; color: var(--purple); cursor: pointer; font-size: 10px; font-weight: 700; }
+    .profile { display: flex; align-items: center; gap: 10px; padding: 12px 3px 0; border-top: 1px solid var(--line); }
+    .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd8c6, #eb9c83);
+      box-shadow: 0 1px 5px #34285820;
+      color: #7d3b31;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .profile-copy { min-width: 0; flex: 1; }
+    .profile-copy strong { display: block; font-size: 11px; }
+    .profile-copy span { display: block; color: var(--muted); font-size: 10px; }
+    .main { width: calc(100% - 252px); min-height: 100vh; margin-left: 252px; }
+    .topbar { display: flex; height: 76px; align-items: center; justify-content: space-between; padding: 0 38px; border-bottom: 1px solid #eff0f5; background: rgba(255,255,255,.82); }
+    .breadcrumb { color: #999cb0; font-size: 12px; }
+    .breadcrumb strong { color: #454967; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 15px; }
+    .icon-button {
+      position: relative;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid #eff0f5;
+      border-radius: 11px;
+      background: #fff;
+      color: #747994;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .icon-button:hover { transform: translateY(-1px); border-color: #ded5ff; color: var(--purple); }
+    .icon-button svg { width: 17px; height: 17px; }
+    .notification-dot { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; border: 1px solid #fff; border-radius: 50%; background: #f07e72; }
+    .page { width: min(1190px, 100%); margin: 0 auto; padding: 29px 38px 40px; }
+    .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+    .eyebrow { color: var(--purple); font-size: 10px; font-weight: 760; letter-spacing: 1.1px; text-transform: uppercase; }
+    h1 { margin: 4px 0 3px; font-size: clamp(24px, 2.4vw, 30px); font-weight: 740; letter-spacing: -1.05px; line-height: 1.2; }
+    .welcome-copy p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .date-pill { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #eeeef4; border-radius: 11px; background: #fff; color: #737791; font-size: 11px; white-space: nowrap; }
+    .date-pill svg { width: 15px; height: 15px; color: var(--purple); }
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 226px;
+      overflow: hidden;
+      align-items: center;
+      justify-content: space-between;
+      padding: 31px 38px;
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at 82% 50%, rgba(143,111,255,.46), transparent 30%),
+        radial-gradient(ellipse at 71% 112%, rgba(68,147,233,.3), transparent 38%),
+        linear-gradient(110deg, #382579 0%, #5334aa 54%, #6551c1 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px #4c35a326;
+    }
+    .hero::after { position: absolute; top: -105px; right: 91px; width: 310px; height: 310px; border: 1px solid #ffffff17; border-radius: 50%; content: ""; }
+    .hero::before { position: absolute; top: -74px; right: 122px; width: 250px; height: 250px; border: 1px solid #ffffff17; border-radius: 50%; content: ""; }
+    .hero-copy { position: relative; z-index: 1; max-width: 430px; }
+    .live-label { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid #ffffff30; border-radius: 30px; background: #ffffff10; font-size: 9px; font-weight: 690; letter-spacing: .55px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #75e2ba; box-shadow: 0 0 0 4px #75e2ba28; }
+    .hero h2 { margin: 12px 0 6px; font-size: clamp(20px, 2.3vw, 26px); font-weight: 700; letter-spacing: -.75px; }
+    .hero-copy > p { max-width: 350px; margin: 0; color: #e0d9fa; font-size: 11px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+    .button {
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--purple);
+      color: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 690;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .button:hover { transform: translateY(-1px); box-shadow: 0 6px 15px #5235c433; background: var(--purple-dark); }
+    .button svg { width: 15px; height: 15px; }
+    .button-light { border-color: #ffffff33; background: #ffffff14; color: #fff; }
+    .button-light:hover { background: #ffffff25; box-shadow: none; }
+    .button-plain { border-color: #edebf6; background: #fff; color: #686c86; }
+    .button-plain:hover { border-color: #ded5ff; background: #fbfaff; box-shadow: none; color: var(--purple); }
+    .hero-art { position: relative; z-index: 1; width: 206px; height: 166px; flex: 0 0 auto; margin: 0 24px 0 10px; }
+    .hero-orbit { position: absolute; top: 6px; left: 12px; width: 176px; height: 144px; border: 1px solid #ffffff30; border-radius: 48% 52% 50% 50%; transform: rotate(-18deg); }
+    .hero-orbit::after { position: absolute; top: 5px; left: 10px; width: 155px; height: 129px; border: 1px solid #ffffff20; border-radius: 50%; content: ""; }
+    .hero-screen { position: absolute; top: 33px; left: 32px; width: 124px; height: 87px; border: 4px solid #ebe7ff; border-radius: 12px; background: linear-gradient(160deg, #d6cbff, #9276f0); box-shadow: 0 12px 24px #291b6b73; transform: rotate(-6deg); }
+    .teacher-head { position: absolute; bottom: 30px; left: 49px; width: 27px; height: 30px; border-radius: 47% 47% 45% 45%; background: #ffd1ab; }
+    .teacher-hair { position: absolute; top: 2px; left: 48px; width: 30px; height: 20px; border-radius: 50% 50% 22% 26%; background: #523640; transform: rotate(-5deg); }
+    .teacher-body { position: absolute; bottom: -2px; left: 35px; width: 58px; height: 42px; border-radius: 28px 28px 8px 8px; background: #7164ce; }
+    .art-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid #ffffff26; border-radius: 9px; background: #33266dbe; color: #fff; font-size: 9px; box-shadow: 0 5px 14px #21194736; backdrop-filter: blur(8px); }
+    .art-chip svg { width: 13px; height: 13px; color: #a9f3d9; }
+    .art-chip.top { top: 15px; right: 0; }
+    .art-chip.bottom { right: 12px; bottom: 5px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 18px 0 21px; }
+    .stat-card { display: flex; min-height: 79px; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid #eff0f5; border-radius: 13px; background: #fff; }
+    .stat-icon { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 11px; }
+    .stat-icon svg { width: 17px; height: 17px; }
+    .stat-icon.purple { background: #f1edff; color: #805bf0; }
+    .stat-icon.green { background: #e9faf5; color: #30b994; }
+    .stat-icon.orange { background: #fff3e9; color: #e69750; }
+    .stat-copy { min-width: 0; }
+    .stat-copy span { display: block; color: #898da5; font-size: 10px; }
+    .stat-copy strong { display: block; margin-top: 1px; font-size: 16px; font-weight: 740; letter-spacing: -.4px; }
+    .stat-note { margin-left: auto; color: #61bb9c; font-size: 9px; white-space: nowrap; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(245px, .85fr); gap: 17px; align-items: start; }
+    .card { border: 1px solid #eff0f5; border-radius: 15px; background: #fff; box-shadow: 0 3px 12px #25214504; }
+    .card-header { display: flex; min-height: 61px; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px; border-bottom: 1px solid #f1f1f5; }
+    .card-title { display: flex; align-items: center; gap: 9px; }
+    .card-title h2 { margin: 0; font-size: 12px; font-weight: 720; letter-spacing: -.15px; }
+    .count-chip { padding: 3px 7px; border-radius: 15px; background: #f2efff; color: var(--purple); font-size: 9px; font-weight: 690; }
+    .text-button { padding: 4px 0; border: 0; background: none; color: var(--purple); cursor: pointer; font-size: 10px; font-weight: 680; }
+    .text-button:hover { color: var(--purple-dark); }
+    .meeting-list { padding: 2px 17px 5px; }
+    .meeting {
+      display: grid;
+      grid-template-columns: 49px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f2f2f6;
+    }
+    .meeting:last-child { border-bottom: 0; }
+    .meeting-time { padding-right: 11px; border-right: 1px solid #eeedf4; text-align: center; }
+    .meeting-time strong { display: block; font-size: 12px; font-weight: 750; }
+    .meeting-time span { display: block; margin-top: 2px; color: #9c9fb4; font-size: 9px; }
+    .subject-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: #f1edff; color: #8060e6; }
+    .subject-icon svg { width: 15px; height: 15px; }
+    .meeting-main { display: flex; min-width: 0; align-items: center; gap: 9px; }
+    .meeting-details { min-width: 0; }
+    .meeting-details strong { display: block; overflow: hidden; font-size: 11px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+    .meeting-details > span { display: block; overflow: hidden; margin-top: 2px; color: #9295aa; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .meeting-meta { display: flex; align-items: center; gap: 9px; margin-top: 5px; }
+    .tag { padding: 2px 6px; border-radius: 6px; background: #f6f5f9; color: #85889d; font-size: 8px; }
+    .attendees { display: flex; align-items: center; }
+    .attendee-avatar { display: grid; width: 21px; height: 21px; place-items: center; margin-left: -5px; border: 2px solid #fff; border-radius: 50%; background: #f4d6c3; color: #765342; font-size: 7px; font-weight: 750; }
+    .attendee-avatar:first-child { margin-left: 0; background: #d7ddff; color: #4d56a0; }
+    .attendee-avatar:nth-child(3) { background: #d0f0e2; color: #397c64; }
+    .attendee-avatar.more { background: #f0edff; color: #7354ce; }
+    .meeting-action { min-width: 61px; padding: 7px 10px; border: 0; border-radius: 8px; background: #f1edff; color: var(--purple); cursor: pointer; font-size: 9px; font-weight: 720; }
+    .meeting-action:hover { background: #e8e0ff; }
+    .meeting-action.upcoming { border: 1px solid #eeeef5; background: #fff; color: #787c96; }
+    .meeting-action.upcoming:hover { border-color: #ded5ff; color: var(--purple); }
+    .side-stack { display: grid; gap: 16px; }
+    .practice-card { padding: 16px; }
+    .practice-card .card-title { justify-content: space-between; }
+    .practice-card .card-title h2 { font-size: 12px; }
+    .practice-inner { display: flex; align-items: center; gap: 12px; margin: 16px 0 13px; }
+    .practice-art { position: relative; display: grid; width: 65px; height: 62px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 12px; background: linear-gradient(140deg, #e4ddff, #f7f2ff); color: #7251db; }
+    .practice-art svg { width: 28px; height: 28px; }
+    .practice-copy strong { display: block; font-size: 10px; font-weight: 690; }
+    .practice-copy span { display: block; margin-top: 4px; color: #8c8fa6; font-size: 9px; }
+    .practice-progress { height: 5px; overflow: hidden; border-radius: 9px; background: #f0eff5; }
+    .practice-progress span { display: block; width: 65%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9b7afa, #7047eb); }
+    .practice-bottom { display: flex; justify-content: space-between; margin-top: 7px; color: #9699ad; font-size: 8px; }
+    .practice-bottom strong { color: #747892; font-weight: 650; }
+    .recordings { padding-bottom: 4px; }
+    .recording-list { padding: 3px 15px; }
+    .recording {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2f2f6;
+    }
+    .recording:last-child { border-bottom: 0; }
+    .play-button { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 9px; background: #f1edff; color: var(--purple); cursor: pointer; }
+    .play-button:hover { background: #e7e0ff; }
+    .play-button svg { width: 13px; height: 13px; }
+    .recording-copy { min-width: 0; flex: 1; }
+    .recording-copy strong { display: block; overflow: hidden; font-size: 9px; font-weight: 690; text-overflow: ellipsis; white-space: nowrap; }
+    .recording-copy span { display: block; margin-top: 2px; color: #989bae; font-size: 8px; }
+    .recording-length { color: #a1a3b4; font-size: 8px; white-space: nowrap; }
+    .empty-state { padding: 27px 12px; color: #9295aa; font-size: 11px; text-align: center; }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 23px;
+      z-index: 20;
+      max-width: min(370px, calc(100vw - 32px));
+      padding: 12px 16px;
+      border: 1px solid #ffffff30;
+      border-radius: 11px;
+      background: #26213f;
+      box-shadow: 0 8px 25px #21183940;
+      color: #fff;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; background: #211a39a3; backdrop-filter: blur(4px); }
+    .modal-backdrop[hidden] { display: none; }
+    .modal { width: min(440px, 100%); padding: 22px; border: 1px solid #ffffffa6; border-radius: 17px; background: #fff; box-shadow: 0 20px 60px #17112c45; }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .modal-header h2 { margin: 0; font-size: 17px; font-weight: 730; letter-spacing: -.35px; }
+    .modal-header p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .modal-close { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #8c8fa2; cursor: pointer; font-size: 18px; }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { color: #5c6079; font-size: 10px; font-weight: 660; }
+    .field input, .field select { width: 100%; min-height: 41px; padding: 0 11px; border: 1px solid #e9e9f0; border-radius: 9px; background: #fff; color: var(--ink); font-size: 11px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 9px; margin-top: 21px; }
+    .modal-footer .button { min-height: 37px; }
+    .join-preview { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid #eeebf7; border-radius: 11px; background: #faf9ff; }
+    .join-preview .subject-icon { width: 39px; height: 39px; }
+    .join-preview strong { display: block; font-size: 11px; }
+    .join-preview span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .mobile-menu { display: none; }
+    @media (max-width: 1080px) {
+      .sidebar { width: 220px; padding-inline: 14px; }
+      .main { width: calc(100% - 220px); margin-left: 220px; }
+      .topbar { padding: 0 25px; }
+      .page { padding-inline: 25px; }
+      .hero-art { margin-right: 4px; transform: scale(.9); }
+    }
+    @media (max-width: 800px) {
+      .sidebar { width: 68px; align-items: center; padding: 20px 9px; }
+      .brand { padding: 0; }
+      .brand-copy, .workspace, .section-label, .nav-link span, .nav-badge, .help-card, .profile-copy, .profile > svg { display: none; }
+      .nav-group { width: 100%; margin-top: 28px; }
+      .nav-link { justify-content: center; padding: 0; }
+      .sidebar-bottom { display: flex; width: 100%; justify-content: center; }
+      .profile { width: 100%; justify-content: center; padding-top: 14px; }
+      .main { width: calc(100% - 68px); margin-left: 68px; }
+      .topbar { padding-inline: 22px; }
+      .page { padding: 24px 22px 34px; }
+    }
+    @media (max-width: 620px) {
+      .sidebar { display: none; }
+      .main { width: 100%; margin-left: 0; }
+      .topbar { height: 62px; padding: 0 17px; }
+      .mobile-menu { display: grid; margin-right: 10px; }
+      .breadcrumb { display: flex; align-items: center; margin-right: auto; }
+      .top-actions { gap: 9px; }
+      .top-actions .icon-button { width: 34px; height: 34px; }
+      .top-profile { width: 31px; height: 31px; }
+      .page { padding: 21px 16px 28px; }
+      .welcome-row { align-items: flex-start; }
+      .date-pill { gap: 5px; padding: 8px; font-size: 9px; }
+      .hero { min-height: 215px; padding: 24px 21px; }
+      .hero-copy { max-width: 100%; }
+      .hero-copy > p { max-width: 235px; }
+      .hero-art { position: absolute; right: -53px; bottom: 3px; opacity: .43; transform: scale(.8); }
+      .hero-actions { margin-top: 17px; }
+      .hero-actions .button { min-height: 36px; padding: 0 11px; }
+      .stats { gap: 8px; margin: 12px 0 15px; }
+      .stat-card { min-height: 70px; gap: 8px; padding: 9px; }
+      .stat-icon { width: 31px; height: 31px; border-radius: 9px; }
+      .stat-copy span { font-size: 8px; }
+      .stat-copy strong { font-size: 14px; }
+      .stat-note { display: none; }
+      .content-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+      .side-stack { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    }
+    @media (max-width: 390px) {
+      .stats { grid-template-columns: 1fr; }
+      .stat-card { min-height: 58px; }
+      .stat-note { display: block; }
+      .meeting-list { padding-inline: 11px; }
+      .meeting { grid-template-columns: 43px minmax(0, 1fr) auto; gap: 8px; }
+      .meeting-main { gap: 6px; }
+      .subject-icon { width: 28px; height: 28px; }
+      .meeting-action { min-width: 54px; padding-inline: 7px; }
+      .date-pill { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="10" width="8" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 10 6-10 6V6Z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 17a3 3 0 0 1 3-3h13M8 7h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.5-4A7.5 7.5 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.4-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4L5 15a8 8 0 0 1 0-2l-1.4-1.1L5 9.5l1.7.7a8 8 0 0 1 1.8-1L8.9 7h2.8l.4 2.2a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.2 2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20m7-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-7a4 4 0 0 1 0 7m3 9v-1.5a4 4 0 0 0-3-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-6.2 9a1.3 1.3 0 0 0 1.1 2h14.2a1.3 1.3 0 0 0 1.1-2L14 10V3m-7 12h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2m-16 0v5a2 2 0 0 0 2 2h2v-8H6a2 2 0 0 0-2 2Zm16 0v5a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="SOTC LearnSpace home" style="text-decoration:none;color:inherit">
+        <span class="brand-mark"><svg width="23" height="23"><use href="#i-spark"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">learn<span>space</span></span><span class="brand-subtitle">SOTC · STARLIGHTS</span></span>
+      </a>
+      <div class="workspace">
+        <div class="workspace-icon">✦</div>
+        <div class="workspace-copy"><strong>My classroom</strong><span>Grade 10 · Science track</span></div>
+        <svg width="14" height="14" style="color:#a1a4b7"><use href="#i-arrow"/></svg>
+      </div>
+      <p class="section-label">Learning space</p>
+      <nav class="nav-group" aria-label="Learning space">
+        <button class="nav-link active" data-nav="Overview"><svg><use href="#i-grid"/></svg><span>Overview</span></button>
+        <button class="nav-link" data-nav="My classes"><svg><use href="#i-video"/></svg><span>My classes</span><span class="nav-badge">2</span></button>
+        <button class="nav-link" data-nav="Schedule"><svg><use href="#i-calendar"/></svg><span>Schedule</span></button>
+        <button class="nav-link" data-nav="Study library"><svg><use href="#i-book"/></svg><span>Study library</span></button>
+        <button class="nav-link" data-nav="My progress"><svg><use href="#i-chart"/></svg><span>My progress</span></button>
+      </nav>
+      <p class="section-label" style="margin-top:27px">Stay connected</p>
+      <nav class="nav-group" aria-label="Stay connected">
+        <button class="nav-link" data-nav="Messages"><svg><use href="#i-message"/></svg><span>Messages</span><span class="nav-badge">3</span></button>
+        <button class="nav-link" data-nav="Settings"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Your learning support team is one message away.</p><button class="help-link">Chat with support →</button></div>
+        <div class="profile"><div class="avatar" aria-label="Ava Morgan">AM</div><div class="profile-copy"><strong>Ava Morgan</strong><span>Grade 10 student</span></div><svg width="15" height="15" style="color:#9a9daf"><use href="#i-settings"/></svg></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" aria-label="Navigation menu"><svg><use href="#i-grid"/></svg></button>
+        <div class="breadcrumb">Learning space <span style="padding:0 8px;color:#c5c6d2">/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <button class="icon-button search-trigger" aria-label="Search classes"><svg><use href="#i-search"/></svg></button>
+          <button class="icon-button notice-trigger" aria-label="Notifications"><svg><use href="#i-bell"/></svg><span class="notification-dot"></span></button>
+          <div class="avatar top-profile" aria-label="Ava Morgan">AM</div>
+        </div>
+      </header>
+      <div class="page">
+        <section class="welcome-row">
+          <div class="welcome-copy">
+            <div class="eyebrow" id="welcome-date">Monday, September 16</div>
+            <h1>Good afternoon, Ava <span aria-hidden="true">✦</span></h1>
+            <p>A little progress each day adds up to big results. Ready to learn?</p>
+          </div>
+          <div class="date-pill"><svg><use href="#i-calendar"/></svg><span id="today-date">Monday, September 16</span></div>
+        </section>
+        <section class="hero" aria-label="Start a live class">
+          <div class="hero-copy">
+            <div class="live-label"><span class="live-dot"></span> YOUR NEXT LIVE CLASS</div>
+            <h2>Biology · The living world</h2>
+            <p>Pick up where you left off. Ms. Chen and 12 classmates are waiting in your virtual classroom.</p>
+            <div class="hero-actions">
+              <button class="button button-light" id="join-next"><svg><use href="#i-video"/></svg> Join classroom <svg style="width:13px"><use href="#i-arrow"/></svg></button>
+              <button class="button button-light" id="copy-invite"><svg><use href="#i-plus"/></svg> Share invite</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit"></div><div class="hero-screen"></div><div class="teacher-hair"></div><div class="teacher-head"></div><div class="teacher-body"></div>
+            <div class="art-chip top"><svg><use href="#i-users"/></svg> 12 learning together</div>
+            <div class="art-chip bottom"><svg><use href="#i-spark"/></svg> Your classroom is ready</div>
+          </div>
+        </section>
+        <section class="stats" aria-label="Your learning at a glance">
+          <article class="stat-card"><div class="stat-icon purple"><svg><use href="#i-video"/></svg></div><div class="stat-copy"><span>Classes this week</span><strong>8 <span style="display:inline;color:#9a9db0;font-size:10px;font-weight:450">/ 10</span></strong></div><span class="stat-note">+2 this week</span></article>
+          <article class="stat-card"><div class="stat-icon green"><svg><use href="#i-clock"/></svg></div><div class="stat-copy"><span>Learning hours</span><strong>12.5 <span style="display:inline;color:#9a9db0;font-size:10px;font-weight:450">hrs</span></strong></div><span class="stat-note">+18% ↗</span></article>
+          <article class="stat-card"><div class="stat-icon orange"><svg><use href="#i-spark"/></svg></div><div class="stat-copy"><span>Current streak</span><strong>6 days <span aria-hidden="true">🔥</span></strong></div><span class="stat-note">Keep it up!</span></article>
+        </section>
+        <div class="content-grid">
+          <section class="card" id="classes-card">
+            <div class="card-header">
+            <div class="card-title"><h2>Today's classes</h2><span class="count-chip">3 sessions</span></div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <button class="text-button" id="create-class">＋ Create</button>
+              <button class="text-button" id="view-schedule">View schedule →</button>
+            </div>
+            </div>
+            <div class="meeting-list" id="meeting-list">
+              <article class="meeting" data-search="biology the living world ms chen science">
+                <div class="meeting-time"><strong>2:30</strong><span>PM · 45 min</span></div>
+                <div class="meeting-main"><div class="subject-icon"><svg><use href="#i-flask"/></svg></div><div class="meeting-details"><strong>Biology: The living world</strong><span>Ms. Chen · Science</span><div class="meeting-meta"><span class="tag">Grade 10</span><div class="attendees" aria-label="14 attendees"><span class="attendee-avatar">MC</span><span class="attendee-avatar">JM</span><span class="attendee-avatar">AL</span><span class="attendee-avatar more">+11</span></div></div></div></div>
+                <button class="meeting-action" data-join="Biology: The living world">Join now</button>
+              </article>
+              <article class="meeting" data-search="algebra quadratic equations mr patel mathematics">
+                <div class="meeting-time"><strong>4:00</strong><span>PM · 60 min</span></div>
+                <div class="meeting-main"><div class="subject-icon" style="background:#e8f7f4;color:#31ae94"><svg><use href="#i-chart"/></svg></div><div class="meeting-details"><strong>Algebra: Quadratic equations</strong><span>Mr. Patel · Mathematics</span><div class="meeting-meta"><span class="tag">Grade 10</span><div class="attendees" aria-label="9 attendees"><span class="attendee-avatar">SP</span><span class="attendee-avatar">RL</span><span class="attendee-avatar">JK</span><span class="attendee-avatar more">+6</span></div></div></div></div>
+                <button class="meeting-action upcoming" data-join="Algebra: Quadratic equations">Details</button>
+              </article>
+              <article class="meeting" data-search="english creative writing ms parker language">
+                <div class="meeting-time"><strong>5:30</strong><span>PM · 45 min</span></div>
+                <div class="meeting-main"><div class="subject-icon" style="background:#fff2e8;color:#dc9450"><svg><use href="#i-book"/></svg></div><div class="meeting-details"><strong>Creative writing workshop</strong><span>Ms. Parker · English</span><div class="meeting-meta"><span class="tag">Grade 10</span><div class="attendees" aria-label="8 attendees"><span class="attendee-avatar">AP</span><span class="attendee-avatar">LS</span><span class="attendee-avatar">MN</span><span class="attendee-avatar more">+5</span></div></div></div></div>
+                <button class="meeting-action upcoming" data-join="Creative writing workshop">Details</button>
+              </article>
+            </div>
+            <div class="empty-state" id="empty-search" hidden>No classes match that search. Try another subject.</div>
+          </section>
+          <div class="side-stack">
+            <section class="card practice-card">
+              <div class="card-title"><h2>Keep your momentum</h2><button class="text-button" id="practice-info" aria-label="About daily practice">•••</button></div>
+              <div class="practice-inner"><div class="practice-art"><svg><use href="#i-headphones"/></svg></div><div class="practice-copy"><strong>Daily learning goal</strong><span>25 minutes of focused study</span></div></div>
+              <div class="practice-progress" role="progressbar" aria-label="Daily learning goal" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+              <div class="practice-bottom"><span>16 of 25 mins completed</span><strong>65%</strong></div>
+            </section>
+            <section class="card recordings">
+              <div class="card-header"><div class="card-title"><h2>Pick up where you left off</h2></div><button class="text-button" id="all-recordings">See all →</button></div>
+              <div class="recording-list">
+                <article class="recording"><button class="play-button" data-recording="Introduction to cell structure" aria-label="Play Introduction to cell structure"><svg><use href="#i-play"/></svg></button><div class="recording-copy"><strong>Introduction to cell structure</strong><span>Biology · Yesterday</span></div><span class="recording-length">18:42</span></article>
+                <article class="recording"><button class="play-button" data-recording="Solving linear equations" aria-label="Play Solving linear equations"><svg><use href="#i-play"/></svg></button><div class="recording-copy"><strong>Solving linear equations</strong><span>Mathematics · Sep 13</span></div><span class="recording-length">24:15</span></article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><h2 id="modal-title">Create a classroom</h2><p id="modal-description">Bring your next learning session together.</p></div><button class="modal-close" id="modal-close" aria-label="Close dialog">×</button></div>
+      <form id="meeting-form">
+        <div id="create-fields">
+          <div class="field"><label for="meeting-title">Class name</label><input id="meeting-title" name="title" placeholder="e.g. Chemistry study group" required maxlength="70"></div>
+          <div class="field"><label for="meeting-subject">Subject</label><select id="meeting-subject" name="subject"><option>Science</option><option>Mathematics</option><option>English</option><option>Study group</option></select></div>
+          <div class="field"><label for="meeting-time">Start time</label><input id="meeting-time" name="time" type="datetime-local" required></div>
+        </div>
+        <div id="join-preview" hidden></div>
+        <div class="modal-footer"><button class="button button-plain" type="button" id="modal-cancel">Cancel</button><button class="button" type="submit" id="modal-submit"><svg><use href="#i-video"/></svg><span>Create classroom</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var backdrop = document.getElementById("modal-backdrop");
+      var form = document.getElementById("meeting-form");
+      var createFields = document.getElementById("create-fields");
+      var preview = document.getElementById("join-preview");
+      var modalTitle = document.getElementById("modal-title");
+      var modalDescription = document.getElementById("modal-description");
+      var submitLabel = document.querySelector("#modal-submit span");
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      var joiningMeeting = "";
+      var dateLabel = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date());
+      document.getElementById("welcome-date").textContent = dateLabel;
+      document.getElementById("today-date").textContent = dateLabel;
+      var nextStart = new Date();
+      nextStart.setMinutes(nextStart.getMinutes() + 30);
+      nextStart.setSeconds(0, 0);
+      function populateMeetingTime() {
+        var localTime = new Date(nextStart.getTime() - nextStart.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        document.getElementById("meeting-time").value = localTime;
+      }
+      populateMeetingTime();
+
+      function announce(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 3000);
+      }
+
+      function openModal(mode, meeting) {
+        joiningMeeting = mode === "join" ? meeting : "";
+        var isJoin = Boolean(joiningMeeting);
+        createFields.hidden = isJoin;
+        createFields.querySelectorAll("input, select").forEach(function (control) { control.disabled = isJoin; });
+        preview.hidden = !isJoin;
+        modalTitle.textContent = isJoin ? "Join your classroom" : "Create a classroom";
+        modalDescription.textContent = isJoin ? "You're all set. Your learning space is ready." : "Bring your next learning session together.";
+        submitLabel.textContent = isJoin ? "Join classroom" : "Create classroom";
+        if (isJoin) {
+          preview.innerHTML = '<div class="join-preview"><div class="subject-icon"><svg width="17" height="17"><use href="#i-video"/></svg></div><div><strong></strong><span>Starlights Online Tuition · Secure classroom</span></div></div>';
+          preview.querySelector("strong").textContent = joiningMeeting;
+        }
+        backdrop.hidden = false;
+        if (!isJoin) document.getElementById("meeting-title").focus();
+        else document.getElementById("modal-submit").focus();
+      }
+
+      function closeModal() {
+        backdrop.hidden = true;
+        joiningMeeting = "";
+      }
+
+      document.querySelectorAll("[data-join]").forEach(function (button) {
+        button.addEventListener("click", function () { openModal("join", button.getAttribute("data-join")); });
+      });
+      document.getElementById("join-next").addEventListener("click", function () { openModal("join", "Biology: The living world"); });
+      document.getElementById("create-class").addEventListener("click", function () { openModal("create"); });
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", function (event) { if (event.target === backdrop) closeModal(); });
+      document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !backdrop.hidden) closeModal(); });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (joiningMeeting) {
+          var meeting = joiningMeeting;
+          closeModal();
+          announce("You're in! Joining " + meeting + "…");
+          return;
+        }
+        if (!form.reportValidity()) return;
+        var title = document.getElementById("meeting-title").value.trim();
+        var subject = document.getElementById("meeting-subject").value;
+        var startValue = document.getElementById("meeting-time").value;
+        if (!title || !startValue) return;
+        var date = new Date(startValue);
+        if (Number.isNaN(date.getTime())) {
+          announce("Please choose a valid start time.");
+          return;
+        }
+        var time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true });
+        var row = document.createElement("article");
+        row.className = "meeting";
+        row.dataset.search = (title + " " + subject).toLowerCase();
+        row.innerHTML = '<div class="meeting-time"><strong></strong><span>PM · 45 min</span></div><div class="meeting-main"><div class="subject-icon"><svg><use href="#i-video"/></svg></div><div class="meeting-details"><strong></strong><span></span><div class="meeting-meta"><span class="tag">New classroom</span></div></div></div><button class="meeting-action upcoming">Details</button>';
+        row.querySelector(".meeting-time strong").textContent = time.replace(/\s?[AP]M$/i, "");
+        row.querySelector(".meeting-time span").textContent = /PM$/i.test(time) ? "PM · 45 min" : "AM · 45 min";
+        row.querySelector(".meeting-details strong").textContent = title;
+        row.querySelector(".meeting-details > span").textContent = "Your classroom · " + subject;
+        var action = row.querySelector(".meeting-action");
+        action.addEventListener("click", function () { openModal("join", title); });
+        document.getElementById("meeting-list").appendChild(row);
+        var count = document.querySelector(".count-chip");
+        count.textContent = document.querySelectorAll("#meeting-list .meeting").length + " sessions";
+        closeModal();
+        form.reset();
+        populateMeetingTime();
+        announce("Classroom created. Your session has been added to today's list.");
+      });
+
+      document.getElementById("copy-invite").addEventListener("click", function () {
+        var invite = "Join my SOTC Biology classroom — https://learn.sotc.example/classroom";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(invite).then(function () { announce("Class invite copied. Share it with your study group!"); }).catch(function () { announce(invite); });
+        } else {
+          announce(invite);
+        }
+      });
+      document.querySelectorAll(".nav-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          document.querySelectorAll(".nav-link").forEach(function (item) { item.classList.remove("active"); });
+          link.classList.add("active");
+          var section = link.dataset.nav;
+          document.querySelector(".breadcrumb strong").textContent = section;
+          if (section !== "Overview") announce(section + " space selected. Your learning hub is ready.");
+        });
+      });
+      document.querySelectorAll(".play-button").forEach(function (button) {
+        button.addEventListener("click", function () { announce("Playing lesson: " + button.dataset.recording); });
+      });
+      document.getElementById("view-schedule").addEventListener("click", function () {
+        document.querySelector('[data-nav="Schedule"]').click();
+        document.getElementById("classes-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("all-recordings").addEventListener("click", function () { announce("You're all caught up — these are your recent recordings."); });
+      document.getElementById("practice-info").addEventListener("click", function () { announce("A little practice each day helps new ideas stick."); });
+      document.querySelector(".help-link").addEventListener("click", function () { announce("Support is here for you — a team member will be with you soon."); });
+      document.querySelector(".notice-trigger").addEventListener("click", function () { announce("You're all caught up on notifications."); });
+      var searchButton = document.querySelector(".search-trigger");
+      searchButton.addEventListener("click", function () {
+        var current = document.querySelector(".class-search");
+        if (current) { current.focus(); return; }
+        var input = document.createElement("input");
+        input.className = "class-search";
+        input.type = "search";
+        input.placeholder = "Search today's classes";
+        input.setAttribute("aria-label", "Search today's classes");
+        input.style.cssText = "width:180px;padding:8px 10px;border:1px solid #e9e9f0;border-radius:9px;font-size:11px";
+        document.querySelector(".breadcrumb").replaceWith(input);
+        input.focus();
+        input.addEventListener("input", function () {
+          var query = input.value.trim().toLowerCase();
+          var visible = 0;
+          document.querySelectorAll("#meeting-list .meeting").forEach(function (row) {
+            var matches = (row.dataset.search || "").indexOf(query) !== -1;
+            row.hidden = !matches;
+            if (matches) visible++;
+          });
+          document.getElementById("empty-search").hidden = visible !== 0;
+        });
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            input.replaceWith(Object.assign(document.createElement("div"), { className: "breadcrumb", innerHTML: 'Learning space <span style="padding:0 8px;color:#c5c6d2">/</span> <strong>Overview</strong>' }));
+            document.querySelectorAll("#meeting-list .meeting").forEach(function (row) { row.hidden = false; });
+            document.getElementById("empty-search").hidden = true;
+          }
+        });
+      });
+      document.querySelector(".mobile-menu").addEventListener("click", function () { announce("Open your navigation from the classroom menu."); });
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+    <!DOCTYPE html>
+
+    <html>
+
+    <head> 
+        <title>My Zoo</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #086182FF;
+                text-align: center;
+                padding: 30px;
+            }
+            h1 {
+                color: #2503FFAA;
+            }
+            #zoo {
+                border: 1px solid #ccc;
+                width: 300px;
+                margin: 16px auto   ;
+                background: #FF9347AA;
+                padding: 12 px;
+                border-radius: 10   px;
+            }
+
+
+            .zone {
+                border: 1px solid #ccc;
+                margin: 8px;
+                padding: 8px;
+                border-radius: 6px;
+                text-align: left;
+            }   
+
+            button {
+                background: #8d35d1;
+                color: white;
+                border: none;
+                padding: 8px 12px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+        
+            </style>
+    </head>
+    </body>
+        <h1>My Zoo</h1>
+
+
+    <div id ="zoo">
+        <div class="zone">Zone 1: <span id ="zone1"></span></div>
+        <div class="zone">Zone 2: <span id ="zone2"></span></div>
+            <div class="zone">Zone 3: <span id ="zone3"></span></div>
+            <div class="zone">Total Animals: <span id ="total"></span></div>
+    </div>
+
+    <br>
+
+    <button onclick="openZoo()">Open the Zoo!</button>
+
+    <p id="zoo-status"></p>
+
+    <script>
+
+    function openZoo() {
+    
+    document.getElementById("zone1").innerHTML = "Lion";
+
+    document.getElementById("zone2").innerHTML = "Giraffe";
+
+    document.getElementById("zone3").innerHTML = "Penguin"; 
+            
+    document.getElementById("total").innerHTML = "3";
+
+    document.getElementById("zoo").style.backgroundColor = "#lightgold";
+
+    document.getElementById("zone1").innerHTML = "Lion";
+
+    document.getElementById("zoo-status").innerHTML = document.title + " is now open!";
+
+
+    }
+        </script>
+        </body>
+        </html>
