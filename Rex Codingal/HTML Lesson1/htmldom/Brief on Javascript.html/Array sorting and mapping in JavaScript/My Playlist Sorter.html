@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Playlist Sorter</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: chocolate;
+      text-align: center;
+    }
+
+    h1, h3 {
+      color: aliceblue;
+    }
+
+    .box {
+      background: #fff0f5;
+      border: 2px dashed #ffcbce;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <main class="container py-4">
+    <h1>My Playlist Sorter</h1>
+    <p class="text-light mb-4">Sort your playlist by song title or view play counts.</p>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h3 class="card-title text-dark">Song names</h3>
+        <button class="btn btn-primary mr-2" onclick="sortByAtoZ()">Sort A to Z</button>
+        <button class="btn btn-primary" onclick="sortByZtoA()">Sort Z to A</button>
+        <div id="nameResult" class="box p-3 mt-3"></div>
+      </div>
+    </section>
+
+    <section class="card mb-4">
+      <div class="card-body">
+        <h3 class="card-title text-dark">Play counts</h3>
+        <button class="btn btn-primary" onclick="labelPlayCount()">Label Play Count</button>
+        <div id="playCountResult" class="box p-3 mt-3">Press the button above to show play counts.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var playlist = [
+      { song: "Zebra Crossing", plays: 320 },
+      { song: "Apple Pie", plays: 85 },
+      { song: "Mango Tango", plays: 210 },
+      { song: "Banana Split", plays: 50 },
+      { song: "Cherry Blossom", plays: 175 }
+    ];
+
+    function showSongs() {
+      document.getElementById("nameResult").textContent = playlist.map(function(track) {
+        return track.song;
+      }).join(", ");
+    }
+
+    function sortByAtoZ() {
+      playlist.sort(function(a, b) {
+        return a.song.localeCompare(b.song);
+      });
+      showSongs();
+    }
+
+    function sortByZtoA() {
+      playlist.sort(function(a, b) {
+        return b.song.localeCompare(a.song);
+      });
+      showSongs();
+    }
+
+    function labelPlayCount() {
+      var labels = playlist.map(function(track) {
+        return track.song + ": " + track.plays + " plays";
+      });
+      document.getElementById("playCountResult").textContent = labels.join("; ");
+    }
+
+    showSongs();
+  </script>
+</body>
+</html>
