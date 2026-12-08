@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>My Magic Word Lab</title>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+<style>
+
+body { background: lightyellow; }
+
+h1, h3 { color: darkorange; }
+
+.box { background: white; color: darkorange; }
+
+</style>
+
+</head>
+
+<body>
+    <div class="container py-4">
+        <h1 class="mb-1">My Magic Word Lab</h1>
+        <p class="text-muted mb-4">Discover types,switch them,find and swap words and catch sneaky errors!</p>
+
+
+          <div class="card mb-4"><div class="card-body">
+            <h3 class="card-title">What type is it?</h3>
+            <button class="btn btn-warning" onclick="checkType()">Reveal the Types</button>
+            </div></div>
+          
+        <div class="card mb-4"><div class="card-body">  
+            <h3 class="card-title">Switch the Type</h3>
+            <input id="numIn" class="form-control mb-2" type="text" placeholder="Enter a number">
+            <button class="btn btn-warning" onclick="toStr()">Turn into Text</button>
+            <button class="btn btn-warning" onclick="toNum()">Turn into Number</button>
+            <div id="convResult" class="box p-3 mt-3 rounded">Type a number above then press a button!</div>
+            </div></div>
+
+        <div class="card mb-4"><div class="card-body">
+            <h3 class="card-title">Find and Swap a word</h3>
+            <input id="findW"class="form-control mb-2" type="text" placeholder="Enter a word to  try (e.g:'Dragon')">
+            <input id="swapW"class="form-control mb-2" type="text" placeholder="Enter a word to swap with (e.g:'Wizard')">
+            <button class="btn btn-warning mr-2" onclick="doSearch()">Find it</button>
+            <button class="btn btn-warning" onclick="doSwap()">Swap it</button>
+            <div id="srResult" class="box p-3 mt-3 rounded">Sentence:"The Dragon flew over the big Castle!"</div>
+            </div></div>
+
+            <div class="card mb-4"><div class="card-body">
+                <h3 class="card-title">Catch the Sneaky Error</h3>
+                <input id ="divIn" class="form-control mb-2" type="text" placeholder="Enter a number to divide by (e.g: 2)or Divide by 0 to see the error">
+                <button class="btn btn-warning" onclick="trySafe()">Try it!</button>
+                <div id="errResult" class="box p-3 mt-3 rounded">Type a number or something silly and see what happens!</div>
+                </div></div>
+    </div>  
+<script>
+   
+    var sen = "The Dragon flew over the big Castle!";
+   function checkType() {
+        var type1 = typeof sen;
+        var type2 = typeof 42;
+        var type3 = typeof true;
+        alert("The type of the sentence is: " + type1 + "\nThe type of 42 is: " + type2 + "\nThe type of true is: " + type3);
+    }
+
+    function toStr() {
+        var input = document.getElementById("numIn").value.trim();
+        var output = document.getElementById("convResult");
+        if (input === "" || !Number.isFinite(Number(input))) {
+            output.textContent = "Please enter a valid number.";
+            return;
+        }
+        var strNum = String(Number(input));
+        output.textContent = "The number as text is: " + strNum + " (Type: " + typeof strNum + ")";
+    }
+
+    function toNum() {
+        var input = document.getElementById("numIn").value.trim();
+        var output = document.getElementById("convResult");
+        if (input === "" || !Number.isFinite(Number(input))) {
+            output.textContent = "Please enter a valid number.";
+            return;
+        }
+        var num = Number(input);
+        output.textContent = "The text as number is: " + num + " (Type: " + typeof num + ")";
+    }
+
+    function doSearch() {
+        var findWord = document.getElementById("findW").value;
+        var output = document.getElementById("srResult");
+        if (!findWord.trim()) {
+            output.textContent = "Please enter a word to find.";
+        } else if (sen.includes(findWord)) {
+            output.textContent = "Found the word: '" + findWord + "' in the sentence!";
+        } else {
+            output.textContent = "Word not found!";
+        }
+    }
+
+    function doSwap() {
+        var findWord = document.getElementById("findW").value;
+        var swapWord = document.getElementById("swapW").value;
+        var output = document.getElementById("srResult");
+        if (!findWord.trim()) {
+            output.textContent = "Please enter a word to find.";
+        } else if (sen.includes(findWord)) {
+            sen = sen.replace(findWord, function () { return swapWord; });
+            output.textContent = "Swapped! New sentence: '" + sen + "'";
+        } else {
+            output.textContent = "Word not found to swap!";
+        }
+    }
+
+    function trySafe() {
+        var input = document.getElementById("divIn").value.trim();
+        var output = document.getElementById("errResult");
+        try {
+            var divValue = Number(input);
+            if (input === "" || !Number.isFinite(divValue)) throw new Error("Please enter a valid number.");
+            if (divValue === 0) throw new Error("Cannot divide by zero!");
+            var result = 10 / divValue;
+            if (!Number.isFinite(result)) throw new Error("The result is too large.");
+            output.textContent = "Result of division: " + result;
+        } catch (error) {
+            output.textContent = "Error: " + error.message;
+        }
+    }
+</script>
+</body>
+</html>
