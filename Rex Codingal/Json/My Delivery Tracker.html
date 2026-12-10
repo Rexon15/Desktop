@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>My Delivery Tracker</title>
+    <style>
+    
+    body {
+        font-family: Arial, sans-serif;
+        background: yellow  ;
+        text-align: center;
+        padding: 30px;
+    }
+
+    h1{color: #d35400;}
+    button {
+        background:aliceblue;
+        color: #d35400;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    div {
+        margin: 6px auto;
+        padding: 8px 12px;
+        border: 2px solid #d35400;
+        border-radius: 6px;
+        width: 280px;
+        max-width: 600px;
+        text-align: left;
+
+    }
+    </style>
+    </head>
+    <body>
+      
+        <h1>My Delivery Tracker</h1>
+        <p>Track your deliveries and check their status!</p>
+        <button onclick="saveOrder()">Save Order</button>
+        <button id="deliveryButton" onclick="StartDelivery()">Start Delivery</button>
+
+        <div>JSON text <span id="jsonText">No data saved yet.</span></div>
+        <div>Loaded Item <span id="loadedItem">No item loaded yet.</span></div>
+        <div>Loaded Price <span id="loadedPrice">No price loaded yet.</span></div>
+        <div>Status <span id="status"></span></div>
+        <div>Result <span id="result"></span></div>
+
+        <script>
+
+            const order = {
+                item: "Pizza",
+                price: 9.99,
+                Shop: "The Snack Shop"
+            };
+
+            function displayOrder(jsonText) {
+                const loadedOrder = JSON.parse(jsonText);
+                document.getElementById("jsonText").textContent = jsonText;
+                document.getElementById("loadedItem").textContent = loadedOrder.item;
+                document.getElementById("loadedPrice").textContent = loadedOrder.price;
+            }
+
+            function saveOrder() {
+                const jsonText = JSON.stringify(order);
+                try {
+                    localStorage.setItem("deliveryOrder", jsonText);
+                    displayOrder(jsonText);
+                } catch (error) {
+                    document.getElementById("jsonText").textContent = "Could not save the order in this browser.";
+                }
+            }
+
+            try {
+                const savedOrder = localStorage.getItem("deliveryOrder");
+                if (savedOrder) displayOrder(savedOrder);
+            } catch (error) {
+                document.getElementById("jsonText").textContent = "Could not load the saved order.";
+            }
+
+            function delay(ms) {
+                return new Promise(function(resolve) {
+                    setTimeout(resolve, ms);
+                });
+            }
+
+            async function StartDelivery() {
+                const button = document.getElementById("deliveryButton");
+                const status = document.getElementById("status");
+                const result = document.getElementById("result");
+                button.disabled = true;
+                result.textContent = "";
+                try {
+                    status.textContent = "Order received!";
+                    await delay(2000);
+                    status.textContent = "Preparing your order...";
+                    await delay(3000);
+                    status.textContent = "Order is on the way!";
+                    await delay(4000);
+                    status.textContent = "Order delivered!";
+                    result.textContent = "Enjoy your meal!";
+                } finally {
+                    button.disabled = false;
+                }
+            }
+                
+                  
+                </script>
+                </body>
+                </html>
