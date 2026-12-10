@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Rex Private School</title>
+ 
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #0b1220 0%, #171b2c 55%, #251b14 100%);
+      color: #f7f0dc;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+ 
+    .event-card {
+      width: min(520px, calc(100% - 40px));
+      background: linear-gradient(145deg, #151a2a, #0d1322);
+      border: 2px solid #c9a85d;
+      border-radius: 20px;
+      margin: 40px auto;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 22px rgba(201, 168, 93, 0.18);
+    }
+ 
+    h1 {
+      color: #d7b76e;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      color: #d7b76e;
+      font-size: 20px;
+    }
+ 
+    button {
+      background: linear-gradient(135deg, #d7b76e, #a88443);
+      color: #101524;
+      border: 1px solid #ead79b;
+      border-radius: 25px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 8px 18px rgba(201, 168, 93, 0.22);
+    }
+ 
+    button:hover {
+      background: linear-gradient(135deg, #ead79b, #c9a85d);
+    }
+ 
+    .info-box {
+      background: rgba(247, 240, 220, 0.06);
+      border: 1px solid rgba(201, 168, 93, 0.55);
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      text-align: left;
+      line-height: 1.7;
+      color: #f4edd7;
+    }
+ 
+    #status {
+      color: #d7b76e;
+      font-weight: bold;
+      font-size: 18px;
+    }
+ 
+    #jsonOutput {
+      color: #ead79b;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <div class="event-card">
+ 
+    <h1> Rex Private School</h1>
+ 
+    <p>
+      Click the button to load school event details using JSON and asynchronous JavaScript.
+    </p>
+ 
+    <button onclick="showSchoolEvent()">Load Event Details</button>
+ 
+    <div class="info-box">
+      <h2>Loading Status</h2>
+      <p id="status">Waiting to load event data...</p>
+    </div>
+ 
+    <div class="info-box">
+      <h2>Event Details</h2>
+      <p id="eventDetails"></p>
+    </div>
+ 
+    <div class="info-box">
+      <h2>JSON Text Output</h2>
+      <p id="jsonOutput"></p>
+    </div>
+ 
+  </div>
+ 
+  <script>
+ 
+    // Callback function
+    function showLoadingMessage(message) {
+      document.getElementById("status").innerHTML = message;
+    }
+ 
+    // Promise in JavaScript
+    function fetchSchoolEventData(callback) {
+ 
+      callback("Loading school event data... Please wait.");
+ 
+      return new Promise(function(resolve) {
+ 
+        // Asynchronous JavaScript using setTimeout()
+        setTimeout(function() {
+ 
+          // JSON data
+          let schoolEvent = {
+            eventName: "Annual Science Fair",
+            date: "25 August 2026",
+            time: "10:00 AM",
+            venue: "School Auditorium",
+            coordinator: "Ms. Priya",
+            participants: 120,
+            isRegistrationOpen: true
+          };
+ 
+          resolve(schoolEvent);
+ 
+        }, 2000);
+      });
+    }
+ 
+    // async/await in JavaScript
+    async function showSchoolEvent() {
+ 
+      let eventData = await fetchSchoolEventData(showLoadingMessage);
+ 
+      document.getElementById("status").innerHTML = "Event data loaded successfully!";
+ 
+      // JSON.stringify()
+      let jsonText = JSON.stringify(eventData);
+ 
+      // JSON.parse()
+      let parsedEvent = JSON.parse(jsonText);
+ 
+      // String concatenation to build the final display message
+      let eventMessage = "";
+      eventMessage = eventMessage + "Event Name: " + parsedEvent.eventName + "<br>";
+      eventMessage = eventMessage + "Date: " + parsedEvent.date + "<br>";
+      eventMessage = eventMessage + "Time: " + parsedEvent.time + "<br>";
+      eventMessage = eventMessage + "Venue: " + parsedEvent.venue + "<br>";
+      eventMessage = eventMessage + "Coordinator: " + parsedEvent.coordinator + "<br>";
+      eventMessage = eventMessage + "Participants: " + parsedEvent.participants + "<br>";
+ 
+      if (parsedEvent.isRegistrationOpen === true) {
+        eventMessage = eventMessage + "Registration Status: Open";
+      } else {
+        eventMessage = eventMessage + "Registration Status: Closed";
+      }
+ 
+      document.getElementById("eventDetails").innerHTML = eventMessage;
+      document.getElementById("jsonOutput").innerHTML = jsonText;
+    }
+ 
+  </script>
+ 
+</body>
+</html>
