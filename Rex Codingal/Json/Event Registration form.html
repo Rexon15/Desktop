@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #f4f6fb;
+      color: #27324a;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 { margin-top: 0; color: #5148df; }
+    p { line-height: 1.5; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, select, button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border: 1px solid #ccd1dd;
+      border-radius: 6px;
+      font: inherit;
+    }
+    button {
+      margin-top: 20px;
+      border: 0;
+      background: #5148df;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #4037c4; }
+    #feedback {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 6px;
+      background: #f1f2ff;
+      overflow-wrap: anywhere;
+    }
+    #feedback:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Event Registration</h1>
+    <p>Fill in your details to get an event pass.</p>
+
+    <form id="eventForm">
+      <label for="studentName">Student name</label>
+      <input id="studentName" type="text" minlength="3" required autocomplete="name" placeholder="Enter your full name">
+
+      <label for="email">Email address</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+
+      <label for="age">Age (8–18)</label>
+      <input id="age" type="number" min="8" max="18" step="1" required placeholder="Your age">
+
+      <label for="eventName">Choose an event</label>
+      <select id="eventName" required>
+        <option value="">Select an event</option>
+        <option>Science Fair</option>
+        <option>Coding Workshop</option>
+        <option>Art Competition</option>
+        <option>Sports Day</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <p><small>This is a demo. Your registration is not saved or sent to a server.</small></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("eventForm");
+    const nameInput = document.getElementById("studentName");
+    const feedback = document.getElementById("feedback");
+
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value && nameInput.value.trim().length < 3) {
+        nameInput.setCustomValidity("Please enter at least 3 non-space characters.");
+      } else {
+        nameInput.setCustomValidity("");
+      }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const studentName = nameInput.value.trim();
+      const email = document.getElementById("email").value.trim();
+      const age = document.getElementById("age").value;
+      const eventName = document.getElementById("eventName").value;
+      const passNumber = Math.floor(Math.random() * 9000) + 1000;
+
+      feedback.replaceChildren();
+      const details = [
+        "Registration complete!",
+        "Student: " + studentName,
+        "Email: " + email,
+        "Age: " + age,
+        "Event: " + eventName,
+        "Event pass: EVT-" + passNumber
+      ];
+
+      details.forEach(function (detail) {
+        const line = document.createElement("div");
+        line.textContent = detail;
+        feedback.appendChild(line);
+      });
+    });
+  </script>
+</body>
+</html>
