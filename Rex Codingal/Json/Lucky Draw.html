@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Draw</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: aliceblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 { color: navy; }
+
+        input {
+            box-sizing: border-box;
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid navy;
+            border-radius: 6px;
+            width: min(100%, 250px);
+        }
+
+        button {
+            background: navy;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:focus-visible, input:focus-visible {
+            outline: 3px solid dodgerblue;
+            outline-offset: 2px;
+        }
+
+        .error { color: #b00020; }
+        #timer { color: #555; }
+    </style>
+</head>
+<body>
+    <h1>Lucky Draw</h1>
+    <p>Enter your name and guess a number from 1 to 5 to win.</p>
+
+    <form id="draw-form" novalidate>
+        <label for="name">Your name</label><br>
+        <input type="text" id="name" placeholder="Your name" required aria-describedby="msg-name">
+        <p id="msg-name" class="error" aria-live="polite"></p>
+
+        <label for="guess">Your guess (1 to 5)</label><br>
+        <input type="number" id="guess" placeholder="Guess a number from 1 to 5" min="1" max="5" step="1" required aria-describedby="msg-guess">
+        <p id="msg-guess" class="error" aria-live="polite"></p>
+
+        <button type="submit">Try My Luck</button>
+    </form>
+    <p id="result" aria-live="polite"></p>
+    <p id="timer">You have been here for 0 seconds!</p>
+
+    <script>
+        const startedAt = Date.now();
+        setInterval(function () {
+            const seconds = Math.floor ( (Date.now() - startedAt) / 1000 );
+            document.getElementById("timer").textContent =
+                "You have been here for " + seconds + (seconds === 1 ? " second!" : " seconds!");
+        }, 1000);
+
+        document.getElementById("draw-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("name");
+            const guessInput = document.getElementById("guess");
+            const name = nameInput.value.trim();
+            const guess = Number(guessInput.value);
+            const validName = name !== "";
+            const validGuess = guessInput.value !== "" && Number.isInteger(guess) && guess >= 1 && guess <= 5;
+
+            document.getElementById("msg-name").textContent = validName ? "" : "Please enter your name.";
+            document.getElementById("msg-guess").textContent = validGuess ? "" : "Please enter a whole number from 1 to 5.";
+            nameInput.setAttribute("aria-invalid", String(!validName));
+            guessInput.setAttribute("aria-invalid", String(!validGuess));
+
+            const result = document.getElementById("result");
+            result.textContent = "";
+            if (!validName || !validGuess) {
+                (validName ? guessInput : nameInput).focus();
+                return;
+            }
+
+            const lucky = Math.floor(Math.random() * 5) + 1;
+            result.textContent = guess === lucky
+                ? "You win, " + name + "! The lucky number was " + lucky + "!"
+                : "Sorry, " + name + ". The lucky number was " + lucky + ". Try again!";
+        });
+    </script>
+</body>
+</html>
