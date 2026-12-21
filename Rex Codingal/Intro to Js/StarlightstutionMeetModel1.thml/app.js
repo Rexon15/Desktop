@@ -97,7 +97,7 @@ if (checkAnswerButton && practiceAnswer && answerFeedback) {
 if (lessonCanvas) {
   const drawingContext = lessonCanvas.getContext("2d");
   if (drawingContext) {
-    let activePenColor = "#625ce8";
+    let activePenColor = "#d9433a";
     let isDrawing = false;
     drawingContext.lineWidth = 5;
     drawingContext.lineCap = "round";
@@ -401,6 +401,19 @@ function getLuminaReply(text) {
   if (/hurt|unsafe|scared|being bullied|bullying|someone is threatening|in danger/.test(lower)) {
     return { text: "I’m sorry you’re dealing with that. Please tell a trusted adult now, such as a parent, carer, teacher, or your Starlight tutor. If someone is in immediate danger, contact your local emergency services with an adult." };
   }
+  if (
+    /\b(?:do|complete|finish|write|solve|answer)\s+(?:(?:all|the whole|the entire|my|this|the)\s+)?(?:my\s+)?(?:maths?\s+|english\s+|science\s+)?(?:homework|assignment|worksheet|essay|test)\b/.test(lower)
+    || /\b(?:give|tell|show)\s+me\s+(?:all\s+|the\s+)?(?:answers?|solutions?)\b|\b(?:answers?|solutions?)\s+only\b/.test(lower)
+  ) {
+    return {
+      text: "I can’t complete your homework or give you a finished submission. I can help you understand it, work through one question at a time, and give hints. Share a question and what you’ve tried, and we’ll take the next step together."
+    };
+  }
+  if (/^(?:please\s+)?(?:help|help me|please help(?: me)?|can you help(?: me)?|i need help)[.!?\s]*$/.test(lower)) {
+    return {
+      text: "Yes, I can help. Tell me the subject, the question, and what you’ve tried so far; we’ll work through it together."
+    };
+  }
   if (/math|algebra|equation|fraction|calculate|solve|[0-9]\s*[+\-*/×÷=]/.test(lower)) {
     return { text: `Let’s work it out together, one step at a time (${curriculum}). First, what is the question asking you to find, and what information are you given? Tell me your first step and I’ll give you a hint—rather than the final answer. If it’s still tricky, bring it to your next 1-to-1 Starlight tutor session.` };
   }
@@ -445,6 +458,34 @@ if (luminaForm && luminaInput) {
 }
 
 updateLuminaSuggestions();
+
+const pointerSpotlights = document.querySelectorAll(
+  ".subject-card, .portfolio-feature, .classroom-preview, .trial-form"
+);
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  pointerSpotlights.forEach((element) => {
+    element.addEventListener("pointermove", (event) => {
+      const bounds = element.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+      const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+      element.style.setProperty("--pointer-x", `${x}%`);
+      element.style.setProperty("--pointer-y", `${y}%`);
+
+      if (element.matches(".subject-card")) {
+        element.style.setProperty("--tilt-x", `${(x - 50) / 18}deg`);
+        element.style.setProperty("--tilt-y", `${(50 - y) / 18}deg`);
+      }
+    }, { passive: true });
+
+    element.addEventListener("pointerleave", () => {
+      element.style.removeProperty("--pointer-x");
+      element.style.removeProperty("--pointer-y");
+      element.style.removeProperty("--tilt-x");
+      element.style.removeProperty("--tilt-y");
+    });
+  });
+}
 
 const authDialog = document.querySelector("#auth-dialog");
 const authForm = document.querySelector("#auth-form");

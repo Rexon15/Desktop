@@ -4,18 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Personalised one-to-one online tuition in Maths, English and Science. Meet your tutor and take the next step with Starlight.">
-    <meta name="theme-color" content="#f7f8fc">
+    <meta name="theme-color" content="#0e0e0f">
     <title>Starlight Online Tuition | One-to-one learning that moves you forward</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="holiday-snow" aria-hidden="true">
+      <span>❄</span><span>✧</span><span>❄</span><span>✦</span><span>❄</span>
+    </div>
 
     <header class="site-header">
       <a class="brand" href="#home" aria-label="Starlight Online Tuition home">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span class="brand-name">starlight<span>online tuition</span></span>
+        <img class="brand-image" src="starlight-wordmark.png" alt="">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="sr-only">Toggle navigation</span>
@@ -33,6 +35,39 @@
     </header>
 
     <main id="main">
+      <section class="portfolio-section" id="portfolio">
+        <div class="section-wrap">
+          <div class="seasonal-banner">
+            <span aria-hidden="true">✦</span>
+            <p>Wishing you a Merry Christmas and a happy New Year from Starlights🎄❄️🎁</p>
+            <span aria-hidden="true">✦</span>
+          </div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A little about Starlight</p>
+              <h2>Starlights <span>Online Tuition.</span></h2>
+            </div>
+            <p class="section-intro">A look at how we introduce our one-to-one tuition to students and families.</p>
+          </div>
+          <article class="portfolio-feature">
+            <div class="portfolio-artwork">
+              <img src="14-WhatsApp-12-21-2026_10_21_AM.png" alt="Starlight Online Tuition promotional flyer featuring online tutors, a free trial offer, and contact information" width="757" height="760" loading="eager">
+              <span class="portfolio-image-label">STARLIGHT / CAMPAIGN</span>
+            </div>
+            <div class="portfolio-copy">
+              <span class="portfolio-tag">BRAND CAMPAIGN · ONLINE TUITION</span>
+              <h3>Personalised learning,<br><span>made memorable.</span></h3>
+              <p>This campaign introduces Starlight’s one-to-one tuition and free trial to families across multiple countries.</p>
+              <div class="portfolio-details">
+                <div><span>Focus</span><strong>One-to-one lessons</strong></div>
+                <div><span>First step</span><strong>Free trial session</strong></div>
+              </div>
+              <a class="button button-dark" href="#trial">Book a free trial <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="hero section-wrap" id="home">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> One-to-one online tuition</p>
@@ -105,34 +140,6 @@
         </div>
       </section>
 
-      <section class="portfolio-section" id="portfolio">
-        <div class="section-wrap">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">A little about Starlight</p>
-              <h2>Starlights <span>Online Tuition.</span></h2>
-            </div>
-            <p class="section-intro">A look at how we introduce our one-to-one tuition to students and families.</p>
-          </div>
-          <article class="portfolio-feature">
-            <div class="portfolio-artwork">
-              <img src="14-WhatsApp-12-21-2026_10_21_AM.png" alt="Starlight Online Tuition promotional flyer featuring online tutors, a free trial offer, and contact information" width="757" height="760" loading="lazy">
-              <span class="portfolio-image-label">STARLIGHT / CAMPAIGN</span>
-            </div>
-            <div class="portfolio-copy">
-              <span class="portfolio-tag">BRAND CAMPAIGN · ONLINE TUITION</span>
-              <h3>Personalised learning,<br><span>made memorable.</span></h3>
-              <p>This campaign introduces Starlight’s one-to-one tuition and free trial to families across multiple countries.</p>
-              <div class="portfolio-details">
-                <div><span>Focus</span><strong>One-to-one lessons</strong></div>
-                <div><span>First step</span><strong>Free trial session</strong></div>
-              </div>
-              <a class="button button-dark" href="#trial">Book a free trial <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="approach-section" id="approach">
         <div class="section-wrap approach-inner">
           <div class="approach-visual">
@@ -196,9 +203,9 @@
                 <p class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></p>
                 <div class="whiteboard-area">
                   <div class="whiteboard-tools" aria-label="Whiteboard pen color">
-                    <button type="button" class="pen-color is-selected" data-pen-color="#625ce8" aria-label="Purple pen" aria-pressed="true"></button>
-                    <button type="button" class="pen-color" data-pen-color="#e57c58" aria-label="Coral pen" aria-pressed="false"></button>
-                    <button type="button" class="pen-color" data-pen-color="#31856e" aria-label="Green pen" aria-pressed="false"></button>
+                    <button type="button" class="pen-color is-selected" data-pen-color="#d9433a" aria-label="Red pen" aria-pressed="true"></button>
+                    <button type="button" class="pen-color" data-pen-color="#f18548" aria-label="Orange pen" aria-pressed="false"></button>
+                    <button type="button" class="pen-color" data-pen-color="#762b2a" aria-label="Deep red pen" aria-pressed="false"></button>
                     <button type="button" class="clear-board" id="clear-whiteboard">Clear</button>
                   </div>
                   <canvas id="lesson-canvas" width="600" height="160" aria-label="Interactive lesson whiteboard. Draw with a mouse, touch, or stylus."></canvas>
@@ -328,7 +335,7 @@
     <aside class="lumina-widget" aria-label="Lumina learning companion">
       <section class="lumina-panel" id="lumina-panel" aria-label="Chat with Lumina" hidden>
         <header class="lumina-header">
-          <span class="lumina-mark" aria-hidden="true">✦</span>
+          <span class="lumina-mark" aria-hidden="true"><span class="lumina-star">✦</span></span>
           <div>
             <strong>Lumina</strong>
             <span>Your Starlight learning companion</span>
@@ -364,7 +371,7 @@
         </form>
       </section>
       <button class="lumina-launcher" id="lumina-toggle" type="button" aria-expanded="false" aria-controls="lumina-panel">
-        <span class="lumina-launcher-icon" aria-hidden="true">✦</span>
+        <span class="lumina-launcher-icon" aria-hidden="true"><span class="lumina-star">✦</span></span>
         <span>Ask Lumina</span>
       </button>
     </aside>
