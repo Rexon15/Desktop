@@ -19,6 +19,18 @@ if (menuToggle && primaryNav) {
 }
 
 if (trialForm && formStatus) {
+  const countrySelect = trialForm.querySelector("#country");
+  trialForm.querySelectorAll('input[name="countryOption"]').forEach((option) => {
+    option.addEventListener("change", () => {
+      if (countrySelect) {
+        countrySelect.value = option.value;
+      }
+      trialForm.querySelectorAll(".country-option").forEach((label) => {
+        label.classList.toggle("is-selected", label.contains(option) && option.checked);
+      });
+    });
+  });
+
   trialForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const formData = new FormData(trialForm);
@@ -32,7 +44,7 @@ if (trialForm && formStatus) {
       `Student name: ${formData.get("studentName")}`
     ].join("\n");
     const emailLink = document.createElement("a");
-    emailLink.href = `mailto:starlightstution@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    emailLink.href = `mailto:starlightstuition@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     emailLink.textContent = "Open email draft";
     formStatus.replaceChildren(
       emailLink,
@@ -43,6 +55,9 @@ if (trialForm && formStatus) {
 
 const tutorBackdrop = document.querySelector("#tutor-backdrop");
 const tutorPreview = document.querySelector("#tutor-preview");
+const cameraPreview = document.querySelector("#camera-preview");
+const startCameraButton = document.querySelector("#start-camera");
+const stopCameraButton = document.querySelector("#stop-camera");
 const classroomStatus = document.querySelector("#classroom-status");
 const lessonBoard = document.querySelector("#lesson-board");
 const lessonNotes = document.querySelector("#lesson-notes");
@@ -65,7 +80,7 @@ if (tutorBackdrop && tutorPreview && classroomStatus) {
     const selectedBackdrop = tutorBackdrop.value;
     const backdropName = tutorBackdrop.options[tutorBackdrop.selectedIndex].textContent;
     tutorPreview.dataset.backdrop = selectedBackdrop;
-    tutorPreview.setAttribute("aria-label", `Illustrated preview of a tutor with a ${backdropName} background`);
+    tutorPreview.setAttribute("aria-label", `Illustrated preview of a participant with a ${backdropName} background`);
     classroomStatus.textContent = `${backdropName} selected. Real background replacement requires a connected video service.`;
   });
 }
@@ -155,7 +170,86 @@ if (lessonCanvas) {
   }
 }
 
+let cameraStream = null;
 let studentScreenStream = null;
+
+function stopCamera(message) {
+  if (cameraStream) {
+    const stream = cameraStream;
+    cameraStream = null;
+    stream.getTracks().forEach((track) => track.stop());
+  }
+
+  if (cameraPreview) {
+    cameraPreview.srcObject = null;
+    cameraPreview.hidden = true;
+  }
+  if (tutorPreview) {
+    tutorPreview.classList.remove("is-camera-active");
+    const backdropName = tutorBackdrop && tutorBackdrop.selectedIndex >= 0
+      ? tutorBackdrop.options[tutorBackdrop.selectedIndex].textContent
+      : "studio";
+    tutorPreview.setAttribute("aria-label", `Illustrated preview of a participant with a ${backdropName} background`);
+  }
+  if (startCameraButton) startCameraButton.hidden = false;
+  if (stopCameraButton) stopCameraButton.hidden = true;
+  if (classroomStatus && message) classroomStatus.textContent = message;
+}
+
+async function startCamera() {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+    if (classroomStatus) classroomStatus.textContent = "Camera access needs a secure browser context (HTTPS or localhost).";
+    return;
+  }
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+    cameraPreview.srcObject = cameraStream;
+    cameraPreview.hidden = false;
+    tutorPreview.classList.add("is-camera-active");
+    startCameraButton.hidden = true;
+    stopCameraButton.hidden = false;
+    tutorPreview.setAttribute("aria-label", "Live camera preview");
+    classroomStatus.textContent = "Your camera is active locally.";
+
+    const [videoTrack] = cameraStream.getVideoTracks();
+    if (videoTrack) {
+      videoTrack.addEventListener("ended", () => {
+        stopCamera("Camera stopped.");
+      });
+    }
+  } catch (error) {
+    if (error instanceof DOMException) {
+      if (error.name === "NotAllowedError") {
+        classroomStatus.textContent = "Camera access was blocked. Allow camera access in your browser and try again.";
+        return;
+      }
+      if (error.name === "NotFoundError") {
+        classroomStatus.textContent = "No camera was found on this device.";
+        return;
+      }
+      if (error.name === "NotReadableError") {
+        classroomStatus.textContent = "The camera is being used by another application.";
+        return;
+      }
+      classroomStatus.textContent = `Unable to start the camera: ${error.message}`;
+      return;
+    }
+    throw error;
+  }
+}
+
+if (startCameraButton) startCameraButton.addEventListener("click", startCamera);
+if (stopCameraButton) {
+  stopCameraButton.addEventListener("click", () => {
+    stopCamera("Camera stopped.");
+  });
+}
+
+window.addEventListener("pagehide", () => stopCamera());
 
 function stopStudentScreenShare(message) {
   if (studentScreenStream) {
