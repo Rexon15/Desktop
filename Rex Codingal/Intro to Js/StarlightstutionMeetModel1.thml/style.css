@@ -311,6 +311,16 @@ h2 { margin-bottom: 0; font-size: clamp(43px, 5vw, 65px); line-height: 1.03; }
 .trial-phone > span:first-child { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 17px; }
 .trial-phone > span:last-child { color: var(--ink-soft); font-size: 10px; line-height: 1.6; }
 .trial-phone strong { color: var(--ink); font-size: 11px; }
+.trial-whatsapp { display: flex; max-width: 360px; align-items: center; gap: 12px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid rgba(37,211,102,.28); border-radius: 12px; background: rgba(37,211,102,.08); text-decoration: none; transition: transform .18s ease, background .18s ease; }
+.trial-whatsapp:hover { transform: translateY(-2px); background: rgba(37,211,102,.14); }
+.trial-whatsapp > .whatsapp-icon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 50%; background: #25d366; color: #fff; }
+.whatsapp-icon svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+.trial-whatsapp > span:last-child { color: var(--ink-soft); font-size: 10px; line-height: 1.6; }
+.trial-whatsapp strong { color: var(--ink); font-size: 11px; }
+.whatsapp-launcher { position: fixed; right: 22px; bottom: 88px; z-index: 20; display: flex; height: 48px; align-items: center; gap: 9px; padding: 0 16px; border: 2px solid rgba(255,255,255,.9); border-radius: 999px; background: #25d366; color: #fff; box-shadow: 0 10px 28px rgba(18,140,77,.28); text-decoration: none; font-size: 11px; font-weight: 800; }
+.whatsapp-launcher > .whatsapp-icon { display: grid; width: 25px; height: 25px; place-items: center; }
+.whatsapp-launcher > .whatsapp-icon svg { width: 22px; height: 22px; }
+.whatsapp-launcher:hover { background: #20bd5a; }
 .trial-aside-star { color: #d99a68; font-size: 28px; }
 .trial-aside p { margin: 0; color: var(--ink-soft); font-size: 10px; line-height: 1.7; }
 .trial-aside strong { color: var(--ink); font-size: 11px; }
