@@ -9,55 +9,62 @@
     .menu-toggle { display: none !important; }
     .dynamic-island {
       position: fixed; top: 14px; left: 50%; z-index: 90;
-      width: min(290px, calc(100vw - 32px)); overflow: hidden;
+      width: min(320px, calc(100vw - 32px)); overflow: hidden;
       border-radius: 28px; background: #0e0e0f; color: #f6f3ee;
-      box-shadow: 0 16px 40px rgba(14,14,15,.28);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 16px 40px rgba(14,14,15,.36);
       transform: translateX(-50%);
       transition: width .3s ease, border-radius .25s ease, box-shadow .25s ease;
-      font: 600 13px/1.4 "Segoe UI", sans-serif;
+      font: 600 14px/1.5 "Segoe UI", Arial, sans-serif;
     }
     .dynamic-island.is-expanded {
-      width: min(560px, calc(100vw - 24px)); border-radius: 22px;
+      width: min(620px, calc(100vw - 24px)); border-radius: 22px;
       box-shadow: 0 24px 70px rgba(14,14,15,.42);
     }
-    .dynamic-island-progress { height: 2px; background: rgba(255,255,255,.12); }
+    .dynamic-island-progress { height: 3px; background: rgba(255,255,255,.18); }
     .dynamic-island-progress span {
       display: block; width: 100%; height: 100%;
       background: linear-gradient(90deg, #d7c4a5, #fff0cf);
       transform: scaleX(0); transform-origin: left;
     }
     .dynamic-island-trigger {
-      display: flex; width: 100%; min-height: 42px; align-items: center;
-      gap: 12px; padding: 8px 14px; border: 0; background: transparent;
-      color: inherit; cursor: pointer; font: inherit; text-align: left;
+      display: flex; width: 100%; min-height: 48px; align-items: center;
+      gap: 12px; padding: 10px 14px; border: 0; background: transparent;
+      color: #fff; cursor: pointer; font: inherit; text-align: left;
+    }
+    .dynamic-island-trigger:focus-visible {
+      outline: 3px solid #fff0cf; outline-offset: -5px;
+      border-radius: 24px;
     }
     .dynamic-island-kicker {
-      color: #d7c4a5; font-size: 10px; letter-spacing: .14em;
+      color: #f0dbaa; font-size: 11px; letter-spacing: .14em;
       text-transform: uppercase;
     }
     .dynamic-island-current { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dynamic-island-chevron { color: #d7c4a5; transition: transform .2s ease; }
     .dynamic-island.is-expanded .dynamic-island-chevron { transform: rotate(180deg); }
     .dynamic-island-panel {
-      display: none; grid-template-columns: 1fr 1fr; gap: 14px;
-      max-height: min(52vh, 420px); padding: 0 14px 14px; overflow: auto;
+      display: none; grid-template-columns: 1fr 1fr; gap: 16px;
+      max-height: min(60vh, 460px); padding: 2px 14px 14px; overflow: auto;
+      overscroll-behavior: contain;
     }
+    .dynamic-island-panel[hidden] { display: none !important; }
     .dynamic-island.is-expanded .dynamic-island-panel { display: grid; }
     .dynamic-island-search, .dynamic-island-empty { grid-column: 1 / -1; }
     .dynamic-island-search { display: grid; gap: 6px; }
     .dynamic-island-search input {
-      width: 100%; min-height: 40px; padding: 0 12px;
-      border: 1px solid rgba(255,255,255,.16); border-radius: 12px;
+      width: 100%; min-height: 44px; padding: 0 12px;
+      border: 2px solid rgba(255,255,255,.38); border-radius: 12px;
       outline: none; background: rgba(255,255,255,.08); color: inherit; font: inherit;
     }
     .dynamic-island-search input:focus-visible {
-      border-color: #d7c4a5; box-shadow: 0 0 0 3px rgba(215,196,165,.18);
+      border-color: #fff0cf; box-shadow: 0 0 0 3px rgba(255,240,207,.24);
     }
     .dynamic-island-search input::placeholder,
-    .dynamic-island-results, .dynamic-island-empty { color: #b7b1a8; }
-    .dynamic-island-results, .dynamic-island-empty { margin: 0; font-size: 11px; }
+    .dynamic-island-results, .dynamic-island-empty { color: #ddd8cf; }
+    .dynamic-island-results, .dynamic-island-empty { margin: 0; font-size: 12px; }
     .dynamic-island-group h3 {
-      margin: 0 0 8px; color: #b7b1a8; font-size: 10px;
+      margin: 0 0 8px; color: #e8e2d8; font-size: 12px;
       letter-spacing: .14em; text-transform: uppercase;
     }
     .dynamic-island-group ul {
@@ -66,17 +73,29 @@
     .dynamic-island-group li[hidden], .dynamic-island-group[hidden],
     .dynamic-island-empty[hidden] { display: none !important; }
     .dynamic-island-group button {
-      width: 100%; padding: 8px 10px; border: 0; border-radius: 12px;
-      background: rgba(255,255,255,.06); color: inherit; cursor: pointer;
-      font: inherit; text-align: left;
+      width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.10);
+      border-radius: 12px; background: rgba(255,255,255,.08); color: #fff;
+      cursor: pointer; font: inherit; line-height: 1.35; text-align: left;
     }
-    .dynamic-island-group button:hover,
-    .dynamic-island-group button:focus-visible { background: rgba(255,255,255,.14); }
+    .dynamic-island-group button:hover { background: rgba(255,255,255,.18); }
+    .dynamic-island-group button:focus-visible {
+      outline: 3px solid #fff0cf; outline-offset: 2px;
+      background: rgba(255,255,255,.18);
+    }
     .dynamic-island-group button[aria-current="location"] {
-      background: rgba(215,196,165,.18); color: #fff0cf;
+      background: #d9bd82; color: #111; border-color: #fff0cf;
     }
-    .dynamic-island-group button.is-trial { background: #f3efe6; color: #171717; }
-    @media (max-width: 560px) { .dynamic-island-panel { grid-template-columns: 1fr; } }
+    .dynamic-island-group button.is-trial { background: #fff; color: #171717; border-color: #fff; }
+    .dynamic-island-group button.is-trial:focus-visible { outline-color: #d9bd82; }
+    @media (max-width: 560px) {
+      .dynamic-island { top: 8px; }
+      .dynamic-island-panel { grid-template-columns: 1fr; gap: 12px; }
+    }
+    @media (prefers-contrast: more) {
+      .dynamic-island { border: 2px solid #fff; }
+      .dynamic-island-group button { border: 2px solid #fff; }
+      .dynamic-island-search input { border: 2px solid #fff; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .dynamic-island, .dynamic-island-chevron { transition: none; }
     }
@@ -156,6 +175,9 @@
   const panel = document.createElement("div");
   panel.className = "dynamic-island-panel";
   panel.id = "dynamic-island-panel";
+  panel.setAttribute("role", "region");
+  panel.setAttribute("aria-label", "Quick navigation");
+  panel.hidden = true;
 
   const searchWrap = document.createElement("div");
   searchWrap.className = "dynamic-island-search";
@@ -235,6 +257,7 @@
 
   function setOpen(open, focusSearch = false) {
     island.classList.toggle("is-expanded", open);
+    panel.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
     trigger.setAttribute("aria-label", open ? "Close quick navigation" : "Open quick navigation");
 
@@ -325,4 +348,179 @@
   document.body.append(island);
   filterItems();
   updateProgress();
+
+  const trialForm = document.getElementById("trial-form");
+
+  if (trialForm) {
+    const countrySelect = trialForm.querySelector("#country");
+    const countryOptions = trialForm.querySelectorAll('input[name="countryOption"]');
+
+    countryOptions.forEach((option) => {
+      option.addEventListener("change", () => {
+        if (option.checked && countrySelect) {
+          countrySelect.value = option.value;
+        }
+      });
+    });
+
+    trialForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const submittedCountry = trialForm.querySelector('input[name="countryOption"]:checked');
+      if (submittedCountry && countrySelect) {
+        countrySelect.value = submittedCountry.value;
+      }
+
+      if (!trialForm.reportValidity()) return;
+
+      const data = new FormData(trialForm);
+      const selectedCountry = data.get("countryOption") || data.get("country");
+      const subject = "Free trial booking request";
+      const body = [
+        "Hello Starlight Online Tuition,",
+        "",
+        "I would like to arrange a free trial.",
+        "",
+        `Name: ${data.get("contactName")}`,
+        `Email: ${data.get("email")}`,
+        `Phone: ${data.get("phone")}`,
+        `Country: ${selectedCountry}`,
+        `Student name: ${data.get("studentName")}`,
+        `Referral code: ${data.get("referralCode") || "None"}`
+      ].join("\n");
+      const mailtoLink = `mailto:starlightstuition@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const status = document.getElementById("form-status");
+
+      if (status) status.textContent = "Opening your email app...";
+      window.location.href = mailtoLink;
+    });
+  }
+
+  const authDialog = document.getElementById("auth-dialog");
+  const authForm = document.getElementById("auth-form");
+  const authNameField = document.getElementById("auth-name-field");
+  const authName = document.getElementById("auth-name");
+  const authEmail = document.getElementById("auth-email");
+  const authPassword = document.getElementById("auth-password");
+  const authSubmit = document.getElementById("auth-submit");
+  const authTitle = document.getElementById("auth-title");
+  const authDescription = document.getElementById("auth-description");
+  const authSetupNotice = document.getElementById("auth-setup-notice");
+  const authNavButton = document.querySelector("[data-auth-open]");
+  let authMode = "signin";
+  let supabaseClient = null;
+
+  if (window.supabase?.createClient) {
+    supabaseClient = window.supabase.createClient(
+      "https://jnahvzwfugspjxeibrtd.supabase.co",
+      "sb_publishable_Gsi9Ij38-7aiqySUGZLPLw_PBAoL8xB"
+    );
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const signingUp = mode === "signup";
+
+    document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.authMode === mode));
+    });
+
+    if (authNameField) authNameField.hidden = !signingUp;
+    if (authName) authName.disabled = !signingUp;
+    if (authName) authName.required = signingUp;
+    if (authPassword) authPassword.autocomplete = signingUp ? "new-password" : "current-password";
+    if (authTitle) authTitle.textContent = signingUp ? "Create your account." : "Welcome back.";
+    if (authDescription) authDescription.textContent = signingUp
+      ? "Create a Starlight account to start learning."
+      : "Sign in to continue to Starlight Online Tuition.";
+    if (authSubmit) authSubmit.textContent = signingUp ? "Create account" : "Sign in";
+  }
+
+  function setSignedIn(session) {
+    const user = session?.user;
+    if (authNavButton) {
+      authNavButton.textContent = user
+        ? `Account (${user.email?.split("@")[0] || "signed in"})`
+        : "Sign in";
+      authNavButton.dataset.authOpen = user ? "signout" : "signin";
+    }
+  }
+
+  if (authDialog) {
+    if (supabaseClient) {
+      if (authSetupNotice) authSetupNotice.hidden = true;
+      [authName, authEmail, authPassword, authSubmit].forEach((field) => {
+        if (field) field.disabled = false;
+      });
+    } else if (authSetupNotice) {
+      authSetupNotice.textContent = "Sign-in could not start. Please refresh the page.";
+    }
+
+    document.querySelectorAll("[data-auth-open]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (button.dataset.authOpen === "signout" && supabaseClient) {
+          await supabaseClient.auth.signOut();
+          setSignedIn(null);
+          return;
+        }
+
+        setAuthMode("signin");
+        authDialog.showModal();
+      });
+    });
+
+    document.querySelectorAll("[data-auth-close]").forEach((control) => {
+      control.addEventListener("click", () => authDialog.close());
+    });
+
+    document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+      button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
+    });
+
+    authDialog.addEventListener("click", (event) => {
+      if (event.target === authDialog) authDialog.close();
+    });
+
+    authForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseClient || !authForm.reportValidity()) return;
+
+      authSubmit.disabled = true;
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+
+      try {
+        if (authMode === "signup") {
+          const { error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { name: authName.value.trim() }
+            }
+          });
+          if (error) throw error;
+          if (authSetupNotice) {
+            authSetupNotice.hidden = false;
+            authSetupNotice.textContent = "Account created. Check your email if confirmation is required.";
+          }
+        } else {
+          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          authDialog.close();
+        }
+      } catch (error) {
+        if (authSetupNotice) {
+          authSetupNotice.hidden = false;
+          authSetupNotice.textContent = error.message || "Unable to sign in or create the account.";
+        }
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    if (supabaseClient) {
+      supabaseClient.auth.getSession().then(({ data }) => setSignedIn(data.session));
+      supabaseClient.auth.onAuthStateChange((_event, session) => setSignedIn(session));
+    }
+  }
 })();
