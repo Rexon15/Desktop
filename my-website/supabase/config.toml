@@ -1,0 +1,17 @@
+project_id = "jnahvzwfugspjxeibrtd"
+
+[functions.create-booking]
+verify_jwt = false
+
+[functions.lumina]
+verify_jwt = false
+
+[functions.livekit-token]
+verify_jwt = true
+
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false
+
