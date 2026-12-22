@@ -1,8 +1,8 @@
-import { consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.ts";
+import { consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.js";
 
 const encoder = new TextEncoder();
 
-async function openAiRequest(path: string, apiKey: string, body: unknown) {
+async function openAiRequest(path, apiKey, body) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20_000);
   try {
@@ -89,7 +89,7 @@ Deno.serve(async (request) => {
       }, 200, cors);
     }
 
-    const resourceContext = documents.map((document: { source_title: string; source_url: string | null; content: string }, index: number) => (
+    const resourceContext = documents.map((document, index) => (
       `Resource ${index + 1}: ${document.source_title}\nURL: ${document.source_url || "Not provided"}\nContent: ${document.content.slice(0, 4000)}`
     )).join("\n\n");
     const learnerInstructions = role === "STUDENT"
@@ -111,7 +111,7 @@ Deno.serve(async (request) => {
 
     return jsonResponse({
       reply: reply.trim().slice(0, 4000),
-      sources: documents.map((document: { source_title: string; source_url: string | null }) => ({
+      sources: documents.map((document) => ({
         title: document.source_title,
         url: document.source_url
       }))

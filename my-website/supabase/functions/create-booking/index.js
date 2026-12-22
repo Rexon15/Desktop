@@ -1,4 +1,4 @@
-import { consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.ts";
+import { consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.js";
 
 const allowedCountries = new Set(["UK", "USA", "Canada", "Australia", "India", "New Zealand"]);
 const allowedSubjects = new Set([
@@ -9,11 +9,11 @@ const allowedLevels = new Set([
   "Primary", "Lower secondary", "GCSE", "A-Level", "US high school", "IB", "Other"
 ]);
 
-function cleanText(value: unknown, maxLength: number) {
+function cleanText(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-function validTimezone(value: string) {
+function validTimezone(value) {
   try {
     new Intl.DateTimeFormat("en", { timeZone: value });
     return true;

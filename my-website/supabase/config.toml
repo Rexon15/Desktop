@@ -2,16 +2,21 @@ project_id = "jnahvzwfugspjxeibrtd"
 
 [functions.create-booking]
 verify_jwt = false
+entrypoint = "./functions/create-booking/index.js"
 
 [functions.lumina]
 verify_jwt = false
+entrypoint = "./functions/lumina/index.js"
 
 [functions.livekit-token]
 verify_jwt = true
+entrypoint = "./functions/livekit-token/index.js"
 
 [functions.create-checkout]
 verify_jwt = true
+entrypoint = "./functions/create-checkout/index.js"
 
 [functions.stripe-webhook]
 verify_jwt = false
+entrypoint = "./functions/stripe-webhook/index.js"
 

@@ -1,14 +1,14 @@
-import { authenticatedUser, consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.ts";
+import { authenticatedUser, consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.js";
 
 const encoder = new TextEncoder();
 
-function base64Url(bytes: Uint8Array) {
+function base64Url(bytes) {
   let binary = "";
   bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
   return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
-async function signToken(apiKey: string, apiSecret: string, payload: object) {
+async function signToken(apiKey, apiSecret, payload) {
   const header = base64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
   const claims = base64Url(encoder.encode(JSON.stringify(payload)));
   const signingInput = `${header}.${claims}`;

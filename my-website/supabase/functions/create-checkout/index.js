@@ -1,6 +1,6 @@
-import { authenticatedUser, consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.ts";
+import { authenticatedUser, consumeRateLimit, corsHeaders, jsonResponse, serviceHeaders } from "../_shared/http.js";
 
-function isUuid(value: unknown) {
+function isUuid(value) {
   return typeof value === "string"
     && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
@@ -50,8 +50,8 @@ Deno.serve(async (request) => {
     if (typeof body.success_url !== "string" || typeof body.cancel_url !== "string") {
       return jsonResponse({ error: "Checkout return URLs are required." }, 400, cors);
     }
-    let successUrl: URL;
-    let cancelUrl: URL;
+    let successUrl;
+    let cancelUrl;
     try {
       successUrl = new URL(body.success_url);
       cancelUrl = new URL(body.cancel_url);

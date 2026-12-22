@@ -1,4 +1,4 @@
-export function corsHeaders(request: Request) {
+export function corsHeaders(request) {
   const origin = request.headers.get("origin");
   const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "")
     .split(",")
@@ -15,7 +15,7 @@ export function corsHeaders(request: Request) {
   };
 }
 
-export function jsonResponse(body: unknown, status: number, cors: Record<string, string> | null = null) {
+export function jsonResponse(body, status, cors = null) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -26,7 +26,7 @@ export function jsonResponse(body: unknown, status: number, cors: Record<string,
   });
 }
 
-export async function consumeRateLimit(request: Request, namespace: string, limit: number, windowSeconds: number) {
+export async function consumeRateLimit(request, namespace, limit, windowSeconds) {
   const secret = Deno.env.get("RATE_LIMIT_SECRET");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -76,7 +76,7 @@ export function serviceHeaders(prefer = "") {
   };
 }
 
-export async function authenticatedUser(request: Request) {
+export async function authenticatedUser(request) {
   const authorization = request.headers.get("authorization");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const publishableKey = Deno.env.get("SUPABASE_ANON_KEY");

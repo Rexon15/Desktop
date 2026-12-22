@@ -1,12 +1,12 @@
-import { jsonResponse, serviceHeaders } from "../_shared/http.ts";
+import { jsonResponse, serviceHeaders } from "../_shared/http.js";
 
 const encoder = new TextEncoder();
 
-function toHex(bytes: Uint8Array) {
+function toHex(bytes) {
   return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function constantTimeEqual(left: string, right: string) {
+function constantTimeEqual(left, right) {
   if (left.length !== right.length) return false;
   let mismatch = 0;
   for (let index = 0; index < left.length; index += 1) {
@@ -15,7 +15,7 @@ function constantTimeEqual(left: string, right: string) {
   return mismatch === 0;
 }
 
-async function verifyStripeSignature(rawBody: string, signatureHeader: string, secret: string) {
+async function verifyStripeSignature(rawBody, signatureHeader, secret) {
   const values = signatureHeader.split(",").map((part) => part.trim().split("=", 2));
   const timestamp = values.find(([key]) => key === "t")?.[1];
   const signatures = values.filter(([key]) => key === "v1").map(([, value]) => value);
@@ -70,8 +70,8 @@ Deno.serve(async (request) => {
       return jsonResponse({ error: "Invalid webhook payload." }, 400);
     }
 
-    let rpc: string | null = null;
-    let payload: Record<string, unknown> | null = null;
+    let rpc = null;
+    let payload = null;
     if (
       ["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type)
       && object.payment_status === "paid"
